@@ -10,7 +10,7 @@ import java.util.Objects;
 public class Note {
 
     // Константы (диапазон)
-    //
+    // 0..127 — стандартный 7-битный диапазон MIDI (2^7 = 128 значений).
     private static final int MIN_VALUE = 0;
     private static final int MAX_VALUE = 127;
 
@@ -94,7 +94,9 @@ public class Note {
     }
 
     // Возвращает частоту в герцах, строй A4 = 440 Гц
-    //
+    // 440 — частота A4 (ля первой октавы) в Гц при строе A4 = 440 Гц (стандарт A4, который был закреплён ISO)
+    // 69 — MIDI-номер A4 (C-1 = 0);
+    // 12 — полутонов в октаве (октава вверх = частота *2).
     public double frequency() {
         return 440.0 * Math.pow(2.0, (pitch - 69) / 12.0);
     }
